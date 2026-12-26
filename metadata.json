@@ -1,0 +1,6 @@
+{
+  "name": "Mina do Sorriso",
+  "description": "Jogo de terror em primeira pessoa estilo FNAF com cutscene 2D de perseguição em carrinho de mina, sistema de câmeras, lanterna e portas de contenção.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

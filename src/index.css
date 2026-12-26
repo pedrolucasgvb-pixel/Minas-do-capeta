@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #07090b;
+    color: #e5e2dc;
+    font-family: "DM Sans", system-ui, sans-serif;
+  }
+}
+
+.font-display {
+  font-family: "Oswald", Impact, sans-serif;
+}
+
+.font-mono-hud {
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.crt-scanlines {
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0) 0px,
+    rgba(0, 0, 0, 0) 2px,
+    rgba(0, 0, 0, 0.28) 3px,
+    rgba(0, 0, 0, 0.28) 4px
+  );
+}
+
+.crt-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 0, 0, 0) 45%,
+    rgba(0, 0, 0, 0.55) 85%,
+    rgba(0, 0, 0, 0.92) 100%
+  );
+}
+
+@keyframes subtleFlicker {
+  0%, 100% { opacity: 0.96; }
+  47% { opacity: 0.92; }
+  48% { opacity: 0.78; }
+  50% { opacity: 0.95; }
+  82% { opacity: 0.89; }
+}
+
+.animate-crt-flicker {
+  animation: subtleFlicker 4.2s infinite;
+}
+
+@keyframes staticNoise {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-2%, 1%); }
+  50% { transform: translate(1%, -2%); }
+  75% { transform: translate(2%, 2%); }
+  100% { transform: translate(-1%, -1%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-crt-flicker {
+    animation: none;
+  }
+}
